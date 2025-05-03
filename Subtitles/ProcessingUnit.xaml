@@ -1,34 +1,106 @@
-﻿<Window x:Class="Legendas.ProcessingUnit"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Legendas"
+        xmlns:syncfusion="http://schemas.syncfusion.com/wpf"
+        xmlns:syncfusionskin="clr-namespace:Syncfusion.SfSkinManager;assembly=Syncfusion.SfSkinManager.WPF"
+        syncfusionskin:SfSkinManager.Theme="{syncfusionskin:SkinManagerExtension ThemeName=Windows11Light}"
+        x:Class="Legendas.ProcessingUnit"
         mc:Ignorable="d"
         Title="ProcessingUnit"
         Height="450"
         Width="800">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="101*" />
+            <RowDefinition Height="150*" />
+            <RowDefinition Height="100*" />
             <RowDefinition Height="auto" />
-            <RowDefinition Height="116*" />
         </Grid.RowDefinitions>
-        <GridSplitter x:Name="gridSplitter"
-                      Grid.Row="1"
-                      Grid.RowSpan="1"
-                      HorizontalAlignment="Stretch"
-                      VerticalAlignment="Stretch"
-                      Height="10"
-                       />
+
+        <syncfusion:SfGridSplitter x:Name="gridSplitter"
+                                   HorizontalAlignment="Stretch"
+                                   VerticalAlignment="Top"
+                                   EnableCollapseButton="True"
+                                   Height="5"
+                                   Grid.Row="1" />
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="60" />
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="410*" />
+                <ColumnDefinition Width="219" />
+            </Grid.ColumnDefinitions>
+
+            <MediaElement x:Name="mediaElement"
+                          Grid.Row="0"
+                          LoadedBehavior="Manual"
+                          Volume="{Binding Value, ElementName=sldVolume}"
+                          Stretch="Uniform"
+                          MediaOpened="mediaElement_MediaOpened"
+                          Grid.Column="0"
+                          Grid.ColumnSpan="3" />
+
+            <syncfusion:SfRangeSlider x:Name="sfRange"
+                                      Height="26"
+                                      VerticalAlignment="Top"
+                                      Margin="10,0,10,0"
+                                      Maximum="{Binding ElementName=mediaElement, Path=NaturalDuration.TimeSpan, Converter={StaticResource TimeSpanToDoubleConverter}}"
+                                      Minimum="0"
+                                      ShowValueLabels="False"
+                                      TickPlacement="BottomRight"
+                                      Value="{Binding ElementName=mediaElement, Path=Position, Converter={StaticResource TimeSpanToDoubleConverter}, Mode=TwoWay}"
+                                      AllowRangeDrag="False"
+                                      Grid.Row="1"
+                                      Grid.Column="1"
+                                      Grid.ColumnSpan="2" />
+
+            <syncfusion:SfRangeSlider x:Name="sldVolume"
+                                      Grid.Row="1"
+                                      Grid.Column="2"
+                                      Margin="0,0,10,0"
+                                      VerticalAlignment="Bottom"
+                                      Minimum="0"
+                                      Maximum="1"
+                                      Value="0.5"
+                                      Height="26" />
+
+            <Label x:Name="lblCurrentTime"
+                   Grid.Column="0"
+                   Grid.Row="1"
+                   HorizontalAlignment="Left"
+                   Content="{Binding Position, ElementName=mediaElement, Converter={StaticResource TimeSpanToTimeStringConverter}}"
+                   Margin="0,0,10,0"
+                   VerticalAlignment="top"
+                   Height="26"
+                   Width="auto" />
+        </Grid>
 
         <TextBlock x:Name="txtMessage"
                    FontSize="16"
-                   Margin="0,0,0,10"
+                   Grid.Row="1"
+                   Height="auto"
+                   Margin="0,5,0,0" />
+
+        <StatusBar x:Name="stbStatus"
                    Grid.Row="2"
-                   Height="21"
-                   Width="0"
-                   VerticalAlignment="Bottom"
-                   HorizontalAlignment="Stretch"/>
+                   Height="auto">
+            <StatusBarItem>
+                <Label x:Name="txtTime"
+                       Content="{Binding Position, ElementName=mediaElement, Converter={StaticResource TimeSpanToTimeStringConverter}}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+            </StatusBarItem>
+
+            <StatusBarItem HorizontalAlignment="Right"
+                           VerticalContentAlignment="Bottom"
+                           HorizontalContentAlignment="Right">
+                <ResizeGrip x:Name="resizeGrip" />
+            </StatusBarItem>
+        </StatusBar>
     </Grid>
 </Window>

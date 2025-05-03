@@ -42,6 +42,8 @@ public class DynamicSettings : IDisposable
         dirty = false;
     }
 
+    public bool IsDirty => dirty;
+
     // Get a setting value by key
     public T? GetSetting<T>(string key)
     {

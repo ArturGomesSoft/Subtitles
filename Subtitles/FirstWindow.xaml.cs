@@ -1,13 +1,16 @@
-﻿using System.Collections.ObjectModel;
+﻿using Syncfusion.Windows.Shared;
+using System.Collections.ObjectModel;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Xml;
 
 namespace Legendas
 {
@@ -18,34 +21,18 @@ namespace Legendas
     {
         public FirstWindow()
         {
-            InitializeComponent();
+           //Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1NNaF5cWWNCf1FpRmJGdld5fUVHYVZUTXxaS00DNHVRdkdmWXpecnVTQ2RcVUB/WUdWYUA=");
 
-            this.cbbFileFilter.IsEditable = true;
+            InitializeComponent();
 
             this.LoadDrives();
             // Load last saved settings
             var lastFile = DynamicSettings.Current.GetSetting<string>("LastFile");
-            if(lastFile != null)
+            if (lastFile != null)
             {
                 var fileInfo = new FileInfo(lastFile);
-                if(fileInfo.Exists)
-                {
-                    var dirs = fileInfo.FullName.Split(Path.DirectorySeparatorChar);
-                    foreach (var item in dirs)
-                    {
-                        if (Directory.Exists(item))
-                        {
-                            // if is a folder, expand the treenode
-
-
-                        }
-                    }
-
-                }
+                SelectedPathAndFile(lastFile);
             }
-
-
-
         }
 
         private void LoadDrives()
@@ -71,6 +58,82 @@ namespace Legendas
                     return;
                 LoadFoldersAndFiles(nonNullItem);
             }
+        }
+
+        private void SelectedPathAndFile(string filePath)
+        {
+            if (File.Exists(filePath))
+            {
+                var fileInfo = new FileInfo(filePath);
+                var dirInfo = fileInfo.Directory;
+                if (dirInfo != null)
+                {
+                    string s = dirInfo.FullName;
+                    if (!s.EndsWith(Path.DirectorySeparatorChar.ToString()))
+                    {
+                        s += Path.DirectorySeparatorChar;
+                    }
+                    List<string> dirs = new List<string>();
+                    for (int i = 0; i < s.Length; i++)
+                    {
+                        if (s[i] == Path.DirectorySeparatorChar)
+                        {
+                            dirs.Add(s.Substring(0, i + 1));
+                        }
+                    }
+
+                    foreach (var item in dirs)
+                    {
+                        TreeViewItem? current = tvwFolders.SelectedItem as TreeViewItem;
+                        var node = GetTreeViewItem(tvwFolders.SelectedValue as TreeViewItem, item);
+                        if (node != null)
+                        {
+                            //FolderItem_Expanded(tvw, null);
+                            //tvw.ExpandSubtree();
+                            node.IsSelected = true;
+                            node.IsExpanded = true;
+                        }
+                    }
+                }
+            }
+
+        }
+
+        private TreeViewItem? GetTreeViewItem(TreeViewItem? tvwItem, string path)
+        {
+            ItemCollection? items = null;
+            if (tvwItem == null)
+            {
+                items = tvwFolders.Items;
+            }
+            else
+            {
+                items = tvwItem.Items;
+            }
+            foreach (TreeViewItem item in items)
+            {
+                var model = item.Tag as ObjectModel;
+                if (model == null)
+                    continue;
+                var modelPath = model.ItemPath;
+                if (IncludePathSeparator(modelPath).ToUpper() == IncludePathSeparator(path).ToUpper())
+                {
+                    return item;
+                }
+            }
+            return null;
+        }
+
+        private string IncludePathSeparator(string path)
+        {
+            if (!string.IsNullOrEmpty(path))
+            {
+                if (!path.EndsWith(Path.DirectorySeparatorChar.ToString()))
+                {
+                    return path + Path.DirectorySeparatorChar;
+                }
+            }
+            return path;
         }
 
         private void LoadFoldersAndFiles(TreeViewItem item)
@@ -143,6 +206,7 @@ namespace Legendas
             }
             treeViewItem.Expanded += FolderItem_Expanded;
             treeViewItem.Selected += TreeViewItem_Selected;
+            treeViewItem.MouseDoubleClick += TreeViewItem_MouseDoubleClick;
             return treeViewItem;
         }
 
@@ -178,29 +242,21 @@ namespace Legendas
             }
         }
 
-        private void ProcessFile(ObjectModel fileObject)
+        private void TreeViewItem_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if (fileObject.ItemType == ItemType.File)
+            var selectedItem = sender as TreeViewItem;
+            if (selectedItem != null)
             {
-                if(SharedTools.IsMovieFile(fileObject.ItemPath))
+                var selectedModel = selectedItem.Tag as ObjectModel;
+                if (selectedModel != null)
                 {
-                    // Open the movie file
-                    //mediaElement.Source = new Uri(fileObject.ItemPath, UriKind.Absolute);
-                    //mediaElement.Play();
+                    // Handle the double-click
+                    if (!string.IsNullOrEmpty(selectedModel.ItemPath) && selectedModel.ItemType == ItemType.File && SharedTools.IsMovieFile(selectedModel.ItemPath))
+                    {
+                        this.OpenMovie(selectedModel);
+                    }
+                    e.Handled = true;
                 }
-                else if (SharedTools.IsSubtitleFile(fileObject.ItemPath))
-                {
-                    // Open the subtitle file
-                }
-                else
-                {
-                    // Handle other file types if needed
-                }
-
-            }
-            else if (fileObject.ItemType == ItemType.Folder)
-            {
-               
             }
         }
 
@@ -231,7 +287,9 @@ namespace Legendas
                 string message = fileObj.ItemPath;
                 ProcessingUnit pu = new(fileObj);
                 pu.Owner = this;
+                pu.WindowStartupLocation = WindowStartupLocation.CenterOwner;
                 pu.Show();
+                DynamicSettings.Current.SetSetting<string>("LastFile", fileObj.ItemPath);
             }
         }
 
@@ -241,10 +299,29 @@ namespace Legendas
             var selected = GetSelectedFile();
             if (selected != null)
             {
-                OpenSecondWindow(selected);
-                DynamicSettings.Current.SetSetting<string>("LastFile", selected.ItemPath);
+                this.OpenMovie(selected);
             }
         }
+
+        private void OpenMovie(ObjectModel model)
+        {
+            if (model != null && File.Exists(model.ItemPath) && SharedTools.IsMovieFile(model.ItemPath))
+            {
+                OpenSecondWindow(model);
+                DynamicSettings.Current.SetSetting<string>("LastFile", model.ItemPath);
+            }
+        }
+
+        override protected void OnClosing(System.ComponentModel.CancelEventArgs e)
+        {
+            // Save the last opened file path
+            if (DynamicSettings.Current.IsDirty)
+            {
+                DynamicSettings.Current.SaveSettings();
+            }
+            base.OnClosing(e);
+        }
+
     }
 
 

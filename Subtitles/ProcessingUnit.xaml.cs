@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Syncfusion.SfSkinManager;
+using Syncfusion.Windows.Shared;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace Legendas
 {
@@ -19,10 +11,53 @@ namespace Legendas
     /// </summary>
     public partial class ProcessingUnit : Window
     {
+        private ObjectModel fileObject;
+        private DispatcherTimer timer = new DispatcherTimer();
+        private bool isDragging = false;
+
         public ProcessingUnit(ObjectModel fileObject)
         {
             InitializeComponent();
-            this.txtMessage.Text = fileObject.ItemPath;
+            ArgumentNullException.ThrowIfNull(fileObject);
+            this.fileObject = fileObject;
+            InitializeControls();
         }
+
+        private void InitializeControls()
+        {
+            this.txtMessage.Text = "Movie: " + fileObject.ItemPath + "\n";
+            this.txtMessage.Text += "Subtitles: " + SharedTools.GetSubstitleFromMovieName(fileObject.ItemPath);
+
+            this.mediaElement.Source = new Uri(fileObject.ItemPath, UriKind.RelativeOrAbsolute);
+            this.mediaElement.Play();
+            timer = new DispatcherTimer();
+            timer.Interval = TimeSpan.FromMilliseconds(10); // 500
+            timer.Tick += Timer_Tick!;
+            timer.Start();
+        }
+
+        private void mediaElement_MediaOpened(object sender, RoutedEventArgs e)
+        {
+            if (mediaElement.NaturalDuration.HasTimeSpan)
+            {
+                sfRange.Maximum = mediaElement.NaturalDuration.TimeSpan.TotalSeconds;
+            }
+        }
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            if (!isDragging && mediaElement.NaturalDuration.HasTimeSpan)
+            {
+                // Force the UI to refresh the binding
+                var bindingExpression = lblCurrentTime.GetBindingExpression(ContentProperty);
+                bindingExpression?.UpdateTarget();
+
+                var bindingExpression1 = txtTime.GetBindingExpression(ContentProperty);
+                bindingExpression1?.UpdateTarget();
+            }
+        }
+
+      
     }
+
 }
