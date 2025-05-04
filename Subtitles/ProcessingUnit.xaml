@@ -36,6 +36,14 @@
                 <ColumnDefinition Width="219" />
             </Grid.ColumnDefinitions>
 
+            <Border Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Margin="0,0,0,0"
+                    Background="Black"
+                    BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
+                    BorderThickness="1" />
+
             <MediaElement x:Name="mediaElement"
                           Grid.Row="0"
                           LoadedBehavior="Manual"
@@ -51,10 +59,9 @@
                                       Margin="10,0,10,0"
                                       Maximum="{Binding ElementName=mediaElement, Path=NaturalDuration.TimeSpan, Converter={StaticResource TimeSpanToDoubleConverter}}"
                                       Minimum="0"
-                                      ShowValueLabels="False"
+                                      ShowValueLabels="True"
                                       TickPlacement="BottomRight"
                                       Value="{Binding ElementName=mediaElement, Path=Position, Converter={StaticResource TimeSpanToDoubleConverter}, Mode=TwoWay}"
-                                      AllowRangeDrag="False"
                                       Grid.Row="1"
                                       Grid.Column="1"
                                       Grid.ColumnSpan="2" />
@@ -78,6 +85,54 @@
                    VerticalAlignment="top"
                    Height="26"
                    Width="auto" />
+            <StackPanel Orientation="Horizontal"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom"
+                        Width="auto"
+                        Height="auto"
+                        Margin="0,0,0,0">
+                <Button x:Name="btnPlay"
+                        HorizontalAlignment="Left"
+                        Width="35"
+                        Height="35"
+                        Click="btnPlay_Click"
+                        Background="Transparent"
+                        BorderThickness="0">
+                    <Image x:Name="btnPlayImage"
+                           Source="/Images/Play2d.png" />
+                </Button>
+                <Button x:Name="btnStop"
+                        HorizontalAlignment="Left"
+                        Width="35"
+                        Height="35"
+                        Click="btnStop_Click"
+                        Background="Transparent"
+                        BorderThickness="0">
+                    <Image x:Name="btnStopImage"
+                           Source="/Images/Stop2d.png" />
+                </Button>
+                <Button x:Name="btnBack"
+                        HorizontalAlignment="Left"
+                        Width="35"
+                        Height="35"
+                        Click="btnBack_Click"
+                        Background="Transparent"
+                        BorderThickness="0">
+                    <Image Source="/Images/Reverse2d.png" />
+                </Button>
+                <Button x:Name="btnForward"
+                        HorizontalAlignment="Left"
+                        Width="35"
+                        Height="35"
+                        Click="btnBack_Click"
+                        Background="Transparent"
+                        BorderThickness="0">
+                    <Image Source="/Images/Forward2d.png" />
+                </Button>
+            </StackPanel>
         </Grid>
 
         <TextBlock x:Name="txtMessage"

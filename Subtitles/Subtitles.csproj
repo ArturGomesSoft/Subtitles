@@ -10,6 +10,17 @@
 
   <ItemGroup>
     <None Remove="foldericon16.png" />
+    <None Remove="Images\Forward2d.png" />
+    <None Remove="Images\Pause.png" />
+    <None Remove="Images\Pause2d.png" />
+    <None Remove="Images\Pause3d.png" />
+    <None Remove="Images\Play.png" />
+    <None Remove="Images\Play2d.png" />
+    <None Remove="Images\Play3d.png" />
+    <None Remove="Images\Reverse2d.png" />
+    <None Remove="Images\Stop.png" />
+    <None Remove="Images\Stop2d.png" />
+    <None Remove="Images\Stop3d.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -25,6 +36,17 @@
 
   <ItemGroup>
     <Resource Include="foldericon16.png" />
+    <Resource Include="Images\Forward2d.png" />
+    <Resource Include="Images\Pause.png" />
+    <Resource Include="Images\Pause2d.png" />
+    <Resource Include="Images\Pause3d.png" />
+    <Resource Include="Images\Play.png" />
+    <Resource Include="Images\Play2d.png" />
+    <Resource Include="Images\Play3d.png" />
+    <Resource Include="Images\Reverse2d.png" />
+    <Resource Include="Images\Stop.png" />
+    <Resource Include="Images\Stop2d.png" />
+    <Resource Include="Images\Stop3d.png" />
   </ItemGroup>
 
 </Project>

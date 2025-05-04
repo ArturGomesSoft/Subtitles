@@ -1,7 +1,9 @@
 ﻿using Syncfusion.SfSkinManager;
 using Syncfusion.Windows.Shared;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 namespace Legendas
@@ -14,6 +16,16 @@ namespace Legendas
         private ObjectModel fileObject;
         private DispatcherTimer timer = new DispatcherTimer();
         private bool isDragging = false;
+
+        private enum MediaStatus
+        {
+            Playing,
+            Paused,
+            Stopped
+        }
+
+
+        private MediaStatus mediaStatus = MediaStatus.Stopped;
 
         public ProcessingUnit(ObjectModel fileObject)
         {
@@ -30,6 +42,9 @@ namespace Legendas
 
             this.mediaElement.Source = new Uri(fileObject.ItemPath, UriKind.RelativeOrAbsolute);
             this.mediaElement.Play();
+            this.mediaStatus = MediaStatus.Playing;
+            SetPlayImage(mediaStatus);
+
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromMilliseconds(10); // 500
             timer.Tick += Timer_Tick!;
@@ -52,12 +67,66 @@ namespace Legendas
                 var bindingExpression = lblCurrentTime.GetBindingExpression(ContentProperty);
                 bindingExpression?.UpdateTarget();
 
-                var bindingExpression1 = txtTime.GetBindingExpression(ContentProperty);
-                bindingExpression1?.UpdateTarget();
+                //var bindingExpression1 = txtTime.GetBindingExpression(ContentProperty);
+                //bindingExpression1?.UpdateTarget();
+
+                // Force the UI to refresh the binding for the slider
+                var bindingExpression2 = sfRange.GetBindingExpression(Syncfusion.Windows.Controls.Input.SfRangeSlider.ValueProperty);
+                bindingExpression2?.UpdateTarget();
             }
         }
 
-      
+        private void btnPlay_Click(object sender, RoutedEventArgs e)
+        {
+            if (mediaStatus != MediaStatus.Playing)
+            {
+                mediaElement.Play();
+                mediaStatus = MediaStatus.Playing;
+            }
+            else
+            {
+                mediaElement.Pause();
+                mediaStatus = MediaStatus.Paused;
+            }
+            SetPlayImage(mediaStatus);
+        }
+
+        private void SetPlayImage(MediaStatus status)
+        {
+            Uri? imageUri = null;
+            if (status == MediaStatus.Playing)
+            {
+                imageUri = new Uri("Images/Pause2d.png", UriKind.Relative);
+            }
+            else
+            {
+                imageUri = new Uri("Images/Play2d.png", UriKind.Relative);
+            }
+            if (imageUri != null)
+            {
+                var playImage = new BitmapImage(imageUri);
+                btnPlayImage.Source = playImage;
+            }
+        }
+
+        private void btnStop_Click(object sender, RoutedEventArgs e)
+        {
+            mediaElement.Stop();
+            mediaStatus = MediaStatus.Stopped;
+            SetPlayImage(mediaStatus);
+        }
+
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+            if(sender == btnBack)
+            {
+                mediaElement.Position -= TimeSpan.FromSeconds(10);
+            }
+            else if (sender == btnForward)
+            {
+                mediaElement.Position += TimeSpan.FromSeconds(10);
+            }
+        }
     }
 
 }
