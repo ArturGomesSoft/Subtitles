@@ -14,16 +14,10 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="150*" />
-            <RowDefinition Height="100*" />
+            <!--<RowDefinition Height="100*" />-->
             <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
 
-        <syncfusion:SfGridSplitter x:Name="gridSplitter"
-                                   HorizontalAlignment="Stretch"
-                                   VerticalAlignment="Top"
-                                   EnableCollapseButton="True"
-                                   Height="5"
-                                   Grid.Row="1" />
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
@@ -33,14 +27,20 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="410*" />
-                <ColumnDefinition Width="219" />
+                <ColumnDefinition Width="180*" />
             </Grid.ColumnDefinitions>
 
             <Border Grid.Row="0"
                     Grid.Column="0"
-                    Grid.ColumnSpan="3"
+                    Grid.ColumnSpan="2"
                     Margin="0,0,0,0"
                     Background="Black"
+                    BorderThickness="0" />
+
+            <Border Grid.Row="0"
+                    Grid.Column="2"
+                    Grid.ColumnSpan="1"
+                    Margin="5,0,0,0"
                     BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
                     BorderThickness="1" />
 
@@ -51,7 +51,57 @@
                           Stretch="Uniform"
                           MediaOpened="mediaElement_MediaOpened"
                           Grid.Column="0"
-                          Grid.ColumnSpan="3" />
+                          Grid.ColumnSpan="2" />
+            <syncfusion:SfGridSplitter x:Name="gridSplitter"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Stretch"
+                                       EnableCollapseButton="True"
+                                       Width="5"
+                                       Grid.Row="0"
+                                       Grid.Column="2" />
+
+            <TextBox x:Name="txtSubtitles"
+                     FontSize="12"
+                     Grid.Row="0"
+                     Grid.Column="2"
+                     Height="auto"
+                     Padding="5"
+                     BorderThickness="0"
+                     TextWrapping="Wrap"
+                     IsReadOnly="True"
+                     VerticalScrollBarVisibility="Auto"
+                     Margin="6,1,1,201" />
+
+            <ScrollViewer x:Name="svSubtitles"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Grid.Row="0"
+                          Grid.Column="2"
+                          VerticalAlignment="Bottom"
+                          Height="200"
+                          Margin="6,1,1,1">
+                <StackPanel x:Name="stkSubtitles"
+                            Orientation="Vertical">
+                </StackPanel>
+            </ScrollViewer>
+
+            <TextBlock x:Name="txbSubtitle"
+                       Grid.Row="0"
+                       Grid.Column="0"
+                       Grid.ColumnSpan="2"
+                       HorizontalAlignment="Stretch"
+                       TextAlignment="Center"
+                       VerticalAlignment="Bottom"
+                       Margin="0,0,0,0"
+                       FontSize="25"
+                       Height="90"
+                       FontWeight="Bold"
+                       FontStyle="Italic"
+                       Foreground="Yellow"
+                       TextWrapping="NoWrap" />
+
+            <!--Foreground="{DynamicResource {x:Static SystemColors.ActiveCaptionBrushKey}}"-->
+
 
             <syncfusion:SfRangeSlider x:Name="sfRange"
                                       Height="26"
@@ -70,11 +120,14 @@
                                       Grid.Row="1"
                                       Grid.Column="2"
                                       Margin="0,0,10,0"
+                                      ThumbToolTipPlacement="None"
                                       VerticalAlignment="Bottom"
+                                      HorizontalAlignment="Right"
                                       Minimum="0"
                                       Maximum="1"
                                       Value="0.5"
-                                      Height="26" />
+                                      Width="150"
+                                      Height="35" />
 
             <Label x:Name="lblCurrentTime"
                    Grid.Column="0"
@@ -132,24 +185,28 @@
                         BorderThickness="0">
                     <Image Source="/Images/Forward2d.png" />
                 </Button>
+                <Button x:Name="btnGoto"
+                        HorizontalAlignment="Left"
+                        Width="35"
+                        Height="35"
+                        Click="btnGoto_Click"
+                        Background="Transparent"
+                        BorderThickness="0">
+                    <TextBlock Text="Goto" />
+                </Button>
             </StackPanel>
         </Grid>
 
-        <TextBlock x:Name="txtMessage"
-                   FontSize="16"
-                   Grid.Row="1"
-                   Height="auto"
-                   Margin="0,5,0,0" />
 
         <StatusBar x:Name="stbStatus"
                    Grid.Row="2"
                    Height="auto">
-            <StatusBarItem>
+            <!--<StatusBarItem>
                 <Label x:Name="txtTime"
                        Content="{Binding Position, ElementName=mediaElement, Converter={StaticResource TimeSpanToTimeStringConverter}}"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center" />
-            </StatusBarItem>
+            </StatusBarItem>-->
 
             <StatusBarItem HorizontalAlignment="Right"
                            VerticalContentAlignment="Bottom"

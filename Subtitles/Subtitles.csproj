@@ -24,14 +24,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Syncfusion.Licensing" Version="29.1.40" />
-    <PackageReference Include="Syncfusion.SfChromelessWindow.WPF" Version="29.1.40" />
-    <PackageReference Include="Syncfusion.SfSkinManager.WPF" Version="29.1.40" />
-    <PackageReference Include="Syncfusion.Themes.Material3Light.WPF" Version="29.1.40" />
-    <PackageReference Include="Syncfusion.Themes.Windows11Dark.WPF" Version="29.1.40" />
-    <PackageReference Include="Syncfusion.Themes.Windows11Light.WPF" Version="29.1.40" />
-    <PackageReference Include="syncfusion.ui.wpf.net" Version="29.1.40" />
-    <PackageReference Include="System.Drawing.Common" Version="9.0.3" />
+    <PackageReference Include="Syncfusion.Licensing" Version="29.2.4" />
+    <PackageReference Include="Syncfusion.SfChromelessWindow.WPF" Version="29.2.4" />
+    <PackageReference Include="Syncfusion.SfSkinManager.WPF" Version="29.2.4" />
+    <PackageReference Include="Syncfusion.Themes.Material3Light.WPF" Version="29.2.4" />
+    <PackageReference Include="Syncfusion.Themes.Windows11Dark.WPF" Version="29.2.4" />
+    <PackageReference Include="Syncfusion.Themes.Windows11Light.WPF" Version="29.2.4" />
+    <PackageReference Include="syncfusion.ui.wpf.net" Version="29.2.4" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.5" />
   </ItemGroup>
 
   <ItemGroup>

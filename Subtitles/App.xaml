@@ -9,6 +9,7 @@
         <local:SecondsToTimeConverter x:Key="SecondsToTimeConverter" />
         <local:TimeSpanToDoubleConverter x:Key="TimeSpanToDoubleConverter" />
         <local:TimeSpanToTimeStringConverter x:Key="TimeSpanToTimeStringConverter" />
+        <local:IntToStringConverter x:Key="IntToStringConverter" />
     </Application.Resources>
 
 </Application>
