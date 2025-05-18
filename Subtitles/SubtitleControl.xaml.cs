@@ -1,4 +1,4 @@
-﻿using Legendas;
+﻿using Subtitles;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +23,11 @@ namespace Subtitles
     {
 
         private SubtitleItem? _subtitle = null;
+
+        public SubtitleControl()
+        {
+            InitializeComponent();
+        }
 
         public SubtitleControl(SubtitleItem? subtitle)
         {

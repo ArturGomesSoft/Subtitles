@@ -9,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="SubtitleControl.xaml.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="foldericon16.png" />
     <None Remove="Images\Forward2d.png" />
     <None Remove="Images\Pause.png" />
@@ -24,6 +28,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Page Remove="SubtitleControl.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Syncfusion.Licensing" Version="29.2.4" />
     <PackageReference Include="Syncfusion.SfChromelessWindow.WPF" Version="29.2.4" />
     <PackageReference Include="Syncfusion.SfSkinManager.WPF" Version="29.2.4" />
@@ -35,7 +43,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="foldericon16.png" />
+    <Resource Include="Images\foldericon16.png" />
     <Resource Include="Images\Forward2d.png" />
     <Resource Include="Images\Pause.png" />
     <Resource Include="Images\Pause2d.png" />

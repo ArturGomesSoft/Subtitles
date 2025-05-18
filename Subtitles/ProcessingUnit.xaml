@@ -60,7 +60,7 @@
                                        Grid.Row="0"
                                        Grid.Column="2" />
 
-            <TextBox x:Name="txtSubtitles"
+            <!--<TextBox x:Name="txtSubtitles"
                      FontSize="12"
                      Grid.Row="0"
                      Grid.Column="2"
@@ -70,20 +70,36 @@
                      TextWrapping="Wrap"
                      IsReadOnly="True"
                      VerticalScrollBarVisibility="Auto"
-                     Margin="6,1,1,201" />
+                     Margin="6,1,1,201" />-->
 
-            <ScrollViewer x:Name="svSubtitles"
-                          VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled"
-                          Grid.Row="0"
-                          Grid.Column="2"
-                          VerticalAlignment="Bottom"
-                          Height="200"
-                          Margin="6,1,1,1">
-                <StackPanel x:Name="stkSubtitles"
-                            Orientation="Vertical">
-                </StackPanel>
-            </ScrollViewer>
+            <ListBox x:Name="ListBoxSubtitles"
+                     Grid.Row="0"
+                     Grid.Column="2"
+                     Margin="6,1,1,1">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="4">
+                            <!-- First line: formatted number -->
+                            <TextBlock FontWeight="Bold"
+                                       Text="{Binding Index, StringFormat=000000#}" />
+                            <!-- Second line: timespan and duration -->
+                            <TextBlock>                    
+                                <Run Text="{Binding StartTime, Converter={StaticResource TimeSpanToTimeStringConverter}}" />
+                                <Run Text=" --> " />
+                                <Run Text="{Binding EndTime, Converter={StaticResource TimeSpanToTimeStringConverter}}" />
+                                <Run Text=" (" />
+                                <Run Text="{Binding Duration, Mode=OneWay}" />
+                                <Run Text=")" />
+                            </TextBlock>
+                            <!-- Third line: main text (can be multiline) -->
+                            <TextBlock Text="{Binding Text}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+
 
             <TextBlock x:Name="txbSubtitle"
                        Grid.Row="0"
